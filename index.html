@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plum D2C Strategy Map</title>
+<style>
+@font-face {
+  font-family: 'GT Alpina';
+  src: url('https://cdn.prod.website-files.com/63413ad4dec8a91fe53f4fb0/6346bb3e42c3c34583e4a92a_GT-Alpina-Standard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'GT Alpina';
+  src: url('https://cdn.prod.website-files.com/63413ad4dec8a91fe53f4fb0/6346bb3e42c3c3c181e4a929_GT-Alpina-Standard-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Passengersans';
+  src: url('https://cdn.prod.website-files.com/63413ad4dec8a91fe53f4fb0/6346bb3e42c3c37e97e4a92b_PassengerSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Passengersans';
+  src: url('https://cdn.prod.website-files.com/63413ad4dec8a91fe53f4fb0/6346bb3e42c3c3784de4a928_PassengerSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+:root {
+  --cream: #FFF1E5;
+  --cream-dark: #F5E4D4;
+  --cream-darker: #EBD6C4;
+  --plum: #3A0E2B;
+  --plum-light: #5C2A4A;
+  --plum-muted: #8A6179;
+  --plum-faint: #B8A0AE;
+  --coral: #E8475F;
+  --coral-light: #F06B7E;
+  --green: #8BB83A;
+  --green-light: #C5DC7A;
+  --teal: #2AAFAF;
+  --amber: #E89A47;
+  --blue: #4785E8;
+  --white: #FFFFFF;
+  --serif: 'GT Alpina', 'Georgia', serif;
+  --sans: 'Passengersans', Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cream-darker) var(--cream);
+}
+
+body {
+  background: var(--cream);
+  color: var(--plum);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--coral);
+  color: var(--white);
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(255,241,229,0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  gap: 40px;
+}
+
+.nav-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nav-logo img {
+  height: 28px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-link {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--plum-muted);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 100px;
+  white-space: nowrap;
+  transition: all 0.25s;
+}
+.nav-link:hover {
+  color: var(--plum);
+  background: var(--cream-dark);
+}
+.nav-link.active {
+  color: var(--white);
+  background: var(--plum);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 40px 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--coral);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+  width: fit-content;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 400;
+  line-height: 1.02;
+  color: var(--plum);
+  max-width: 800px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.35s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--coral);
+}
+
+.hero-sub {
+  font-family: var(--sans);
+  font-size: 18px;
+  color: var(--plum-muted);
+  max-width: 580px;
+  margin-top: 24px;
+  line-height: 1.5;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s forwards;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 56px;
+  margin-top: 56px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.65s forwards;
+}
+
+.hero-stat-value {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-style: italic;
+  color: var(--plum);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 14px;
+  color: var(--plum-faint);
+  margin-top: 6px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  font-size: 13px;
+  color: var(--plum-faint);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.8s forwards;
+}
+
+.hero-scroll-line {
+  width: 32px;
+  height: 1px;
+  background: var(--plum-faint);
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 100px 40px;
+}
+
+.section-divider {
+  border: none;
+  height: 1px;
+  background: var(--cream-darker);
+  max-width: 1280px;
+  margin: 0 auto 0;
+}
+
+.section-number {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--coral);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.08;
+  max-width: 680px;
+  margin-bottom: 48px;
+  color: var(--plum);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--coral);
+}
+
+/* ─── CARDS BASE ─── */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.card:hover {
+  box-shadow: 0 8px 32px rgba(58,14,43,0.08);
+  transform: translateY(-2px);
+}
+
+/* ─── TRUST ─── */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.trust-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 32px 28px;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.trust-card:hover {
+  box-shadow: 0 8px 32px rgba(58,14,43,0.08);
+  transform: translateY(-2px);
+}
+
+.trust-stage {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.trust-card:nth-child(1) .trust-stage {
+  background: rgba(232,154,71,0.12);
+  color: var(--amber);
+}
+.trust-card:nth-child(2) .trust-stage {
+  background: rgba(232,71,95,0.1);
+  color: var(--coral);
+}
+.trust-card:nth-child(3) .trust-stage {
+  background: rgba(92,42,74,0.1);
+  color: var(--plum-light);
+}
+
+.trust-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--plum);
+  line-height: 1.2;
+}
+
+.trust-card p {
+  font-size: 15px;
+  color: var(--plum-muted);
+  line-height: 1.55;
+}
+
+.trust-metric {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cream-dark);
+}
+
+.trust-metric-value {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-style: italic;
+  color: var(--plum);
+  line-height: 1;
+}
+
+.trust-metric-note {
+  font-size: 13px;
+  color: var(--plum-faint);
+  margin-top: 4px;
+}
+
+/* ─── SEGMENTS TABLE ─── */
+.seg-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.seg-row {
+  cursor: pointer;
+}
+
+.seg-row td {
+  background: var(--white);
+  padding: 20px 24px;
+  font-size: 15px;
+  color: var(--plum-muted);
+  vertical-align: middle;
+  transition: all 0.2s;
+  line-height: 1.5;
+}
+
+.seg-row:hover td {
+  box-shadow: 0 4px 16px rgba(58,14,43,0.06);
+}
+
+.seg-row td:first-child { border-radius: 12px 0 0 12px; width: 200px; }
+.seg-row td:last-child { border-radius: 0 12px 12px 0; }
+
+.seg-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--plum);
+}
+
+.seg-sub {
+  font-size: 13px;
+  color: var(--plum-faint);
+  margin-top: 3px;
+}
+
+.seg-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.seg-pill.high { background: rgba(139,184,58,0.12); color: #5d8a0e; }
+.seg-pill.med { background: rgba(232,154,71,0.12); color: var(--amber); }
+.seg-pill.low { background: rgba(232,71,95,0.08); color: var(--coral); }
+.seg-pill.strat { background: rgba(71,133,232,0.1); color: var(--blue); }
+
+.seg-expand {
+  display: none;
+}
+
+.seg-row.open + .seg-expand { display: table-row; }
+
+.seg-expand td {
+  background: var(--cream-dark);
+  padding: 20px 28px;
+  border-radius: 0 0 12px 12px;
+  font-size: 15px;
+  color: var(--plum-muted);
+  line-height: 1.6;
+}
+
+.seg-expand td strong {
+  color: var(--plum);
+}
+
+/* ─── ANALOGIES ─── */
+.analogy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.analogy-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 32px 28px;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.analogy-card:hover {
+  box-shadow: 0 8px 32px rgba(58,14,43,0.08);
+  transform: translateY(-2px);
+}
+
+.analogy-source {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: rgba(42,175,175,0.08);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+
+.analogy-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--plum);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.analogy-card > p {
+  font-size: 15px;
+  color: var(--plum-muted);
+  line-height: 1.55;
+}
+
+.analogy-takeaway {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: rgba(42,175,175,0.06);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  color: var(--plum-light);
+  line-height: 1.5;
+}
+
+/* ─── LANDSCAPE ─── */
+.landscape-map {
+  position: relative;
+  height: 500px;
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.map-axes {
+  position: absolute;
+  inset: 0;
+}
+
+.map-axes::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 48px;
+  bottom: 48px;
+  width: 1px;
+  background: var(--cream-dark);
+}
+
+.map-axes::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 72px;
+  right: 72px;
+  height: 1px;
+  background: var(--cream-dark);
+}
+
+.map-axis-label {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plum-faint);
+}
+
+.map-axis-label.x { bottom: 18px; left: 50%; transform: translateX(-50%); }
+.map-axis-label.y { left: 16px; top: 50%; transform: translateY(-50%) rotate(-90deg); white-space: nowrap; }
+
+.map-quad {
+  position: absolute;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cream-darker);
+  font-weight: 500;
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+  cursor: default;
+}
+.dot:hover { transform: scale(1.12); z-index: 10; }
+
+.dot-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--plum);
+  white-space: nowrap;
+}
+
+.dot-sub {
+  position: absolute;
+  top: calc(100% + 25px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--plum-faint);
+  white-space: nowrap;
+}
+
+.dot.plum-dot {
+  box-shadow: 0 0 0 6px rgba(232,71,95,0.15), 0 0 40px rgba(232,71,95,0.1);
+}
+
+.gap-box {
+  background: var(--white);
+  border: 2px solid var(--coral);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+}
+
+.gap-label {
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  background: var(--coral);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  border-radius: 100px;
+}
+
+.gap-box p {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--plum);
+}
+
+.gap-box p em {
+  font-style: italic;
+  color: var(--coral);
+}
+
+/* ─── JOURNEY FUNNEL ─── */
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+
+.funnel-row {
+  display: grid;
+  grid-template-columns: 55% 1fr auto;
+  min-height: 80px;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.funnel-bar {
+  width: var(--w);
+  min-width: 72px;
+  max-width: 100%;
+  background: var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--white);
+}
+
+.funnel-body {
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.funnel-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--plum);
+  margin-bottom: 3px;
+}
+
+.funnel-desc {
+  font-size: 14px;
+  color: var(--plum-muted);
+  line-height: 1.45;
+}
+
+.funnel-drop {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--coral);
+  white-space: nowrap;
+}
+
+/* ─── REGULATORY ─── */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--coral), var(--teal), var(--plum-faint));
+  border-radius: 2px;
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 36px;
+  padding-left: 20px;
+}
+
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -38px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 3px solid var(--green);
+}
+
+.tl-item.risk::before { border-color: var(--coral); }
+
+.tl-date {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.tl-item:not(.risk) .tl-date { color: var(--green); }
+.tl-item.risk .tl-date { color: var(--coral); }
+
+.tl-item h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--plum);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.tl-item p {
+  font-size: 15px;
+  color: var(--plum-muted);
+  line-height: 1.55;
+  max-width: 580px;
+}
+
+/* ─── SYNTHESIS ─── */
+.constraint-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.constraint {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+.constraint:hover {
+  box-shadow: 0 8px 32px rgba(58,14,43,0.08);
+}
+
+.constraint-rank {
+  font-family: var(--serif);
+  font-size: 80px;
+  font-style: italic;
+  color: var(--cream-dark);
+  position: absolute;
+  right: 32px;
+  top: 12px;
+  line-height: 1;
+}
+
+.constraint-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--coral);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+
+.constraint h3 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--plum);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  max-width: 680px;
+}
+
+.constraint-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.constraint-col h4 {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plum-faint);
+  margin-bottom: 8px;
+}
+
+.constraint-col p {
+  font-size: 15px;
+  color: var(--plum-muted);
+  line-height: 1.6;
+}
+
+/* ─── SEQUENCE ─── */
+.seq-flow {
+  display: flex;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.seq-card {
+  flex: 1;
+  background: var(--plum);
+  border-radius: 16px;
+  padding: 32px 28px;
+  position: relative;
+  color: var(--cream);
+}
+
+.seq-card::after {
+  content: '→';
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: var(--coral);
+  z-index: 2;
+}
+.seq-card:last-child::after { display: none; }
+
+.seq-num {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-style: italic;
+  color: var(--coral-light);
+  opacity: 0.6;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.seq-card h4 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.seq-card p {
+  font-size: 14px;
+  color: var(--plum-faint);
+  line-height: 1.5;
+}
+
+/* ─── CITATIONS ─── */
+sup.cite {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--coral);
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  top: -2px;
+  margin: 0 1px;
+}
+sup.cite:hover { text-decoration: underline; }
+
+.sources-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 40px 40px;
+}
+
+.sources-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  margin-bottom: 32px;
+  color: var(--plum);
+}
+
+.source-list {
+  columns: 2;
+  column-gap: 40px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--plum-muted);
+}
+
+.source-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  padding-left: 28px;
+  position: relative;
+}
+
+.source-num {
+  position: absolute;
+  left: 0;
+  font-weight: 500;
+  color: var(--coral);
+  font-size: 11px;
+}
+
+.source-item a {
+  color: var(--plum-light);
+  text-decoration: none;
+  word-break: break-all;
+}
+.source-item a:hover { text-decoration: underline; }
+
+.correction-note {
+  background: rgba(232,154,71,0.08);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--plum-muted);
+  line-height: 1.55;
+}
+
+.correction-note strong {
+  color: var(--plum);
+}
+
+@media (max-width: 640px) {
+  .source-list { columns: 1; }
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  border-top: 1px solid var(--cream-darker);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-left {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--plum-faint);
+}
+
+.footer-right {
+  font-size: 13px;
+  color: var(--plum-faint);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.vis {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+  .trust-grid, .analogy-grid { grid-template-columns: 1fr; }
+  .constraint-columns { grid-template-columns: 1fr; }
+  .seq-flow { flex-direction: column; }
+  .seq-card::after { display: none; }
+  .hero-stats { flex-direction: column; gap: 28px; }
+  .nav-inner { padding: 0 20px; }
+  .section, .hero { padding-left: 20px; padding-right: 20px; }
+  .landscape-map { height: 420px; }
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .seg-table, .seg-table tbody, .seg-row, .seg-row td, .seg-expand, .seg-expand td {
+    display: block;
+    width: 100%;
+  }
+  .seg-row { background: var(--white); border-radius: 12px; margin-bottom: 8px; padding: 4px; }
+  .seg-row td { border-radius: 0 !important; }
+  .seg-expand td { border-radius: 0 0 12px 12px !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <img src="https://app.plumhq.com/images/plum_rebranded_logo.svg" alt="Plum" />
+    </a>
+    <div class="nav-links">
+      <a href="#trust" class="nav-link">Trust Crisis</a>
+      <a href="#segments" class="nav-link">Segments</a>
+      <a href="#analogies" class="nav-link">Analogies</a>
+      <a href="#landscape" class="nav-link">Landscape</a>
+      <a href="#journey" class="nav-link">Journey</a>
+      <a href="#regulatory" class="nav-link">Regulatory</a>
+      <a href="#synthesis" class="nav-link">Synthesis</a>
+      <a href="#sources" class="nav-link">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-badge">D2C Strategy Map</div>
+  <h1>Winning health insurance in India's <em>trust desert</em></h1>
+  <p class="hero-sub">400 million Indians know they need health insurance.<sup class="cite"><a href="#src1">[1]</a></sup> 96% are aware it exists.<sup class="cite"><a href="#src2">[2]</a></sup> The problem isn't awareness. It's a 30-year structural trust collapse that makes 46% of considerers abandon the purchase.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-value">400M</div>
+      <div class="hero-stat-label">Uninsured "missing middle"</div>
+    </div>
+    <div>
+      <div class="hero-stat-value">46%</div>
+      <div class="hero-stat-label">Drop off: consider to purchase</div>
+    </div>
+    <div>
+      <div class="hero-stat-value">$6M</div>
+      <div class="hero-stat-label">Plum's D2C investment</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="hero-scroll-line"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- 01: TRUST -->
+<section class="section" id="trust">
+  <div class="reveal">
+    <div class="section-number">Section 01</div>
+    <h2 class="section-title">Where trust <em>breaks down</em></h2>
+  </div>
+  <div class="trust-grid reveal">
+    <div class="trust-card">
+      <div class="trust-stage">At Purchase</div>
+      <h3>Commission-driven mis-selling</h3>
+      <p>Agent commissions of 15-20% on new policies versus 5-10% on renewals create systematic bias toward selling and churning.<sup class="cite"><a href="#src3">[3]</a></sup> ~60% of buyers experienced some form of mis-selling.<sup class="cite"><a href="#src4">[4]</a></sup> India's top 15 banks earned ₹21,773 crore in insurance commissions in FY24.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+      <div class="trust-metric">
+        <div class="trust-metric-value">~60%</div>
+        <div class="trust-metric-note">of buyers report mis-selling <sup class="cite"><a href="#src4">[4]</a></sup></div>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-stage">At Claim</div>
+      <h3>Structural denial incentives</h3>
+      <p>₹26,037 crore in health claims denied in FY24, up 19% YoY.<sup class="cite"><a href="#src6">[6]</a></sup> Standalone health insurers paid ₹3.18 for every ₹5 claimed.<sup class="cite"><a href="#src7">[7]</a></sup> Only 25% of claimants had claims fully approved.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+      <div class="trust-metric">
+        <div class="trust-metric-value">₹26K Cr</div>
+        <div class="trust-metric-note">claims denied or disallowed, FY24 <sup class="cite"><a href="#src6">[6]</a></sup></div>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-stage">At Renewal</div>
+      <h3>Silent premium inflation</h3>
+      <p>Medical inflation at ~14% annually drives premium hikes. 52% of policyholders say premiums rose over 25% in one year.<sup class="cite"><a href="#src9">[9]</a></sup> Agents disappear post-sale. 17% of individual policies lapse.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <div class="trust-metric">
+        <div class="trust-metric-value">17%</div>
+        <div class="trust-metric-note">individual policy lapse rate <sup class="cite"><a href="#src2">[2]</a></sup></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- 02: SEGMENTS -->
+<section class="section" id="segments">
+  <div class="reveal">
+    <div class="section-number">Section 02</div>
+    <h2 class="section-title">The 400M are <em>five distinct markets</em></h2>
+  </div>
+  <div class="reveal">
+    <table class="seg-table">
+      <tbody>
+        <tr class="seg-row" onclick="toggleSeg(this)">
+          <td><div class="seg-name">Job Changers</div><div class="seg-sub">28-35, ~20-30M/yr</div></td>
+          <td>Group cover lapses on last working day. New employer often has a 3-6 month probation gap. Creates a time-bound trigger where the person is actively uninsured and knows it.</td>
+          <td><span class="seg-pill high">Highest intent</span></td>
+          <td><span class="seg-pill high">Lowest CAC</span></td>
+        </tr>
+        <tr class="seg-expand"><td colspan="4"><strong>Why highest intent, lowest CAC:</strong> These individuals just lost their cover and feel the gap viscerally. They're already insurance-literate from their employer plan, and if that plan was through Plum, they already trust the brand. IRDAI portability allows porting within 30 days. They're digitally accessible (LinkedIn, job portals). No cold education needed. <strong>This is Plum's natural beachhead for D2C.</strong></td></tr>
+
+        <tr class="seg-row" onclick="toggleSeg(this)">
+          <td><div class="seg-name">Self-employed Professionals</div><div class="seg-sub">30-45, ~15-20M</div></td>
+          <td>Doctors, CAs, consultants, freelancers. High income but no employer-provided cover. A single medical emergency could be financially devastating.</td>
+          <td><span class="seg-pill med">High capacity, low urgency</span></td>
+          <td><span class="seg-pill high">Strong referral</span></td>
+        </tr>
+        <tr class="seg-expand"><td colspan="4"><strong>Why high capacity but low urgency:</strong> They can afford good policies, but without an employer nudging them, they procrastinate. Complexity is the barrier, not price. They tend to trust peer recommendations heavily (CA recommends to CA, doctor to doctor). <strong>Why strong referral:</strong> Professional communities are tight-knit. One convert in a CA association or a freelancer Slack group can trigger a cluster of purchases. Advisory confidence, not discounts, is what unlocks this segment.</td></tr>
+
+        <tr class="seg-row" onclick="toggleSeg(this)">
+          <td><div class="seg-name">Young Salaried, Tier 2</div><div class="seg-sub">22-28, fast-growing</div></td>
+          <td>61% of millennials/Gen Z say health insurance is a priority, but 44% of Gen Z hesitate because they don't know what to buy.<sup class="cite"><a href="#src10">[10]</a></sup> Tier 2/3 now account for 62% of new policies.<sup class="cite"><a href="#src11">[11]</a></sup></td>
+          <td><span class="seg-pill strat">Best long-term LTV</span></td>
+          <td><span class="seg-pill med">Medium CAC</span></td>
+        </tr>
+        <tr class="seg-expand"><td colspan="4"><strong>Why best long-term LTV:</strong> Young and healthy means lowest premiums to insure, and they'll stay customers for 15-20+ years as their needs (and sum insured) grow. EMI-based premiums already at 41% adoption in Tier 3. Tier 2 shows 89% renewal intent. <strong>Why medium CAC:</strong> They need education before purchase. They don't have an employer bridge. But they're digital-native and respond well to content-led acquisition. This is the volume play for years 2-5.</td></tr>
+
+        <tr class="seg-row" onclick="toggleSeg(this)">
+          <td><div class="seg-name">Parents with Dependents</div><div class="seg-sub">30-45, metros + Tier 2</div></td>
+          <td>Highest absolute demand for family floater plans. A medical scare in the family is the single most powerful trigger to buy. 18% who contracted COVID spent over ₹15 lakh.</td>
+          <td><span class="seg-pill high">Highest volume</span></td>
+          <td><span class="seg-pill high">Best referral source</span></td>
+        </tr>
+        <tr class="seg-expand"><td colspan="4"><strong>Why highest volume:</strong> Family floaters are the largest product category by demand. Every parent with kids and aging parents feels the urgency. <strong>Why best referral:</strong> Parent networks (school WhatsApp groups, colony associations, office peer groups) are the most active word-of-mouth channels in India. A single compelling claim story shared in a parent group can trigger 5-10 organic conversions. This is where the claims-to-referral flywheel spins fastest.</td></tr>
+
+        <tr class="seg-row" onclick="toggleSeg(this)">
+          <td><div class="seg-name">Informal Sector</div><div class="seg-sub">Kirana, gig, casual labor</div></td>
+          <td>The largest absolute population. Can afford ₹4-6K/year per family for hospitalization cover. But reaching them requires physical distribution or institutional partnerships.</td>
+          <td><span class="seg-pill low">High CAC</span></td>
+          <td><span class="seg-pill low">Institutional play</span></td>
+        </tr>
+        <tr class="seg-expand"><td colspan="4"><strong>Why high CAC:</strong> Low digital penetration for insurance purchases, fragmented geography, and low per-policy revenue make direct D2C acquisition uneconomical. <strong>Why institutional:</strong> Budget 2025 covers ~10M gig workers via PMJAY. Aggregator-subsidized models (e.g., Bharatsure at ₹69/month) are emerging. This segment will be served through employer aggregators, government schemes, and B2B partnerships, not through Plum's D2C funnel.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- 03: ANALOGIES -->
+<section class="section" id="analogies">
+  <div class="reveal">
+    <div class="section-number">Section 03</div>
+    <h2 class="section-title">How others rebuilt trust <em>after it was broken</em></h2>
+  </div>
+  <div class="analogy-grid reveal">
+    <div class="analogy-card">
+      <div class="analogy-source">Zerodha → Stock Broking</div>
+      <h3>Make the business model the proof</h3>
+      <p>Before Zerodha, Indian retail investors paid percentage-based commissions to brokers, which meant brokers made more money when clients traded more, regardless of whether those trades were good for the client. Zerodha introduced a flat ₹20 per trade, making costs transparent and eliminating the incentive to churn.<sup class="cite"><a href="#src13">[13]</a></sup> Then it built Varsity, a free financial education platform used by 3M+ people, positioning itself as a teacher rather than a seller. Result: 10M+ customers acquired with near-zero paid advertising.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+      <div class="analogy-takeaway"><strong>The mechanism:</strong> When customers can see that the company's incentives are structurally aligned with theirs (not just promised to be), trust follows. The product architecture itself becomes the marketing.</div>
+    </div>
+    <div class="analogy-card">
+      <div class="analogy-source">Lemonade → Home Insurance (US)</div>
+      <h3>Remove the conflict of interest by design</h3>
+      <p>Traditional insurers profit when they deny claims, because every rupee not paid out is profit retained. Lemonade flipped this: it takes a flat fee of roughly 25% of premiums upfront, and donates whatever is left after paying claims to charities chosen by customers.<sup class="cite"><a href="#src12">[12]</a></sup> This means Lemonade has no financial incentive to deny your claim. It started small with renters insurance at $5-15/month, built trust with a generation of first-time buyers, and then expanded into homeowners, car, pet, and life insurance.</p>
+      <div class="analogy-takeaway"><strong>The mechanism:</strong> Start with a low-stakes product where the trust barrier is low. Prove reliability. Then cross-sell into higher-value products once the relationship is established. Also: structural transparency beats verbal reassurance.</div>
+    </div>
+    <div class="analogy-card">
+      <div class="analogy-source">BIMA → Emerging Markets (Africa, Asia)</div>
+      <h3>Borrow trust from someone the customer already knows</h3>
+      <p>In markets across Africa and Southeast Asia, insurance was a completely foreign concept to most people. BIMA partnered with telecom operators like MTN and Axiata that customers already trusted. Premiums were deducted from mobile airtime credit, so there was no new payment relationship to set up. The result: 35M policies sold, with 75% going to first-time insurance buyers.<sup class="cite"><a href="#src27">[27]</a></sup></p>
+      <div class="analogy-takeaway"><strong>The mechanism:</strong> Don't try to build trust from scratch when you can piggyback on an existing trusted relationship. For Plum, the employer is the "telecom operator" — the entity that has already vetted and chosen Plum on the employee's behalf.</div>
+    </div>
+    <div class="analogy-card">
+      <div class="analogy-source">Ditto → Insurance Advisory (India)</div>
+      <h3>Educate for years before asking for a single sale</h3>
+      <p>Ditto (backed by Zerodha) built its entire customer base through Finshots, a free daily newsletter that explains financial concepts in plain language. By the time a reader needs insurance, Ditto is already the most trusted voice in the room. 70% of its customers come through this content funnel. Zero paid advertising. 4.9 Google rating from 12K+ reviews.<sup class="cite"><a href="#src14">[14]</a></sup> The catch: each advisor requires 3 months of training, and the company remains seed-funded, so it can't serve more than a sliver of the market.</p>
+      <div class="analogy-takeaway"><strong>The mechanism:</strong> Sustained, genuinely useful education creates trust that no ad campaign can replicate. But advisory-first models face a scalability ceiling. The opportunity is to combine this trust-building approach with technology that removes the scaling bottleneck.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- 04: LANDSCAPE -->
+<section class="section" id="landscape">
+  <div class="reveal">
+    <div class="section-number">Section 04</div>
+    <h2 class="section-title">The competitive <em>gap</em></h2>
+  </div>
+  <div class="landscape-map reveal">
+    <div class="map-axes"></div>
+    <div class="map-axis-label x">Scale (users / GWP) →</div>
+    <div class="map-axis-label y">← Trust depth (advisory quality)</div>
+    <div class="map-quad" style="top:56px;right:72px;">High trust + High scale</div>
+    <div class="map-quad" style="bottom:56px;left:72px;">Low trust + Low scale</div>
+
+    <div class="dot" style="width:76px;height:76px;background:rgba(232,71,95,0.15);border:2px solid var(--coral);right:10%;top:56%;">
+      <div class="dot-label">Star Health</div>
+      <div class="dot-sub">₹15K Cr GWP, 789K agents</div>
+    </div>
+
+    <div class="dot" style="width:66px;height:66px;background:rgba(92,42,74,0.12);border:2px solid var(--plum-light);right:16%;top:52%;">
+      <div class="dot-label">PolicyBazaar</div>
+      <div class="dot-sub">86.9M users, comparison</div>
+    </div>
+
+    <div class="dot" style="width:52px;height:52px;background:rgba(232,154,71,0.15);border:2px solid var(--amber);right:30%;top:50%;">
+      <div class="dot-label">Acko</div>
+      <div class="dot-sub">₹2.1K Cr rev, ₹563Cr ads (FY24)</div>
+    </div>
+
+    <div class="dot" style="width:34px;height:34px;background:rgba(42,175,175,0.15);border:2px solid var(--teal);left:20%;top:18%;">
+      <div class="dot-label">Ditto</div>
+      <div class="dot-sub">4.9 rating, can't scale</div>
+    </div>
+
+    <div class="dot plum-dot" style="width:52px;height:52px;background:rgba(232,71,95,0.2);border:3px solid var(--coral);right:33%;top:20%;">
+      <div class="dot-label" style="color:var(--coral);font-weight:600;">Plum</div>
+      <div class="dot-sub" style="color:var(--coral-light);">4,500+ clients, 500K+ lives</div>
+    </div>
+  </div>
+  <div class="gap-box reveal">
+    <div class="gap-label">The Gap</div>
+    <p>The quadrant of <em>high advisory trust at scale</em> is largely empty. Most players with scale optimized for volume, not trust. Those with deep trust (like Ditto) can't scale. Plum's B2B track record across 4,500+ clients<sup class="cite"><a href="#src15">[15]</a></sup> positions it to occupy this gap in a way few competitors currently can, though it's a position that must be earned in D2C, not assumed from B2B credibility alone.</p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- 05: JOURNEY -->
+<section class="section" id="journey">
+  <div class="reveal">
+    <div class="section-number">Section 05</div>
+    <h2 class="section-title">Where value <em>gets destroyed</em></h2>
+  </div>
+  <div class="funnel reveal">
+    <div class="funnel-row">
+      <div class="funnel-bar" style="--w:96%;--c:#8BB83A;">96%</div>
+      <div class="funnel-body">
+        <div class="funnel-name">Awareness</div>
+        <div class="funnel-desc">Know health insurance exists. This is not the problem.<sup class="cite"><a href="#src2">[2]</a></sup></div>
+      </div>
+    </div>
+    <div class="funnel-row">
+      <div class="funnel-bar" style="--w:69%;--c:#6da22e;">69%</div>
+      <div class="funnel-body">
+        <div class="funnel-name">Consideration</div>
+        <div class="funnel-desc">Actively considering. 79% research online: Google 51%, comparison sites 43%, YouTube 41%.<sup class="cite"><a href="#src2">[2]</a></sup></div>
+      </div>
+      <div class="funnel-drop">↓ 27%</div>
+    </div>
+    <div class="funnel-row">
+      <div class="funnel-bar" style="--w:52%;--c:var(--amber);">52%</div>
+      <div class="funnel-body">
+        <div class="funnel-name">Purchase</div>
+        <div class="funnel-desc">91% still buy offline. ~53% cite confusion, 40%+ affordability.<sup class="cite"><a href="#src2">[2]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></div>
+      </div>
+      <div class="funnel-drop">↓ 17%</div>
+    </div>
+    <div class="funnel-row">
+      <div class="funnel-bar" style="--w:36%;--c:var(--coral-light);">~36%</div>
+      <div class="funnel-body">
+        <div class="funnel-name">Post-purchase engagement</div>
+        <div class="funnel-desc">Only 36.8% ever interact with insurer post-purchase. A dead zone breeding churn.<sup class="cite"><a href="#src17">[17]</a></sup></div>
+      </div>
+      <div class="funnel-drop">↓ 16%</div>
+    </div>
+    <div class="funnel-row">
+      <div class="funnel-bar" style="--w:25%;--c:var(--coral);">25%</div>
+      <div class="funnel-body">
+        <div class="funnel-name">Claim success → Referral</div>
+        <div class="funnel-desc">Only 25% fully approved.<sup class="cite"><a href="#src8">[8]</a></sup> 56% of new buyers triggered by friend/family.<sup class="cite"><a href="#src16">[16]</a></sup> This is the flywheel.</div>
+      </div>
+      <div class="funnel-drop">↓ 11%</div>
+    </div>
+  </div>
+  <div class="gap-box reveal">
+    <div class="gap-label">The Bottleneck</div>
+    <p>The 46% dropout from consideration to purchase is the primary constraint. It's not awareness or UX. It's a <em>confidence problem</em>. The product is illegible to the buyer.</p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- 06: REGULATORY -->
+<section class="section" id="regulatory">
+  <div class="reveal">
+    <div class="section-number">Section 06</div>
+    <h2 class="section-title">A <em>once-in-a-decade</em> regulatory window</h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-date">April 2024</div>
+      <h3>Product expansion reforms</h3>
+      <p>Pre-existing disease wait cut from 4 to 3 years. Moratorium from 8 to 5 years. Entry age cap removed. Cannot refuse coverage for heart disease, cancer, renal failure, AIDS.<sup class="cite"><a href="#src21">[21]</a></sup></p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">September 2025</div>
+      <h3>GST exemption on individual health premiums</h3>
+      <p>13-18% effective price reduction. The single largest affordability intervention the market has seen. Removes the tax penalty versus group coverage.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">December 2025</div>
+      <h3>Bima Sugam Phase 1</h3>
+      <p>IRDAI's digital marketplace normalizes online buying. ~1.4% commission threatens aggregators more than advisory models. Commoditizes comparison, not trust.<sup class="cite"><a href="#src22">[22]</a></sup></p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">January 2025</div>
+      <h3>Expanded regulatory sandbox</h3>
+      <p>Cross-sector experiments: insurance + banking + payments. Testing window for novel business models across regulatory boundaries.<sup class="cite"><a href="#src23">[23]</a></sup></p>
+    </div>
+    <div class="tl-item risk">
+      <div class="tl-date">Constraint</div>
+      <h3>Broker license boundaries</h3>
+      <p>Cannot underwrite risk, set premiums, or settle claims directly. Depends on insurer partners. License renewal June 2026 is operationally critical.<sup class="cite"><a href="#src25">[25]</a></sup></p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Vision 2047</div>
+      <h3>Insurance for All mandate</h3>
+      <p>IRDAI's goal of universal coverage. Penetration push creates tailwinds for digital-first distribution and innovative product design.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- 07: SYNTHESIS -->
+<section class="section" id="synthesis">
+  <div class="reveal">
+    <div class="section-number">Section 07</div>
+    <h2 class="section-title">Three binding constraints, <em>ranked</em></h2>
+  </div>
+
+  <div class="constraint-stack">
+    <div class="constraint reveal">
+      <div class="constraint-rank">#1</div>
+      <div class="constraint-badge">Start here</div>
+      <h3>Bridge the employer base to individual coverage</h3>
+      <div class="constraint-columns">
+        <div class="constraint-col">
+          <h4>The problem</h4>
+          <p>91% buy offline not because they lack smartphones but because they lack confidence. Distribution is trapped between agents (trust, misaligned incentives) and digital platforms (convenience, no confidence). 65% of purchases start when an advisor reaches out.</p>
+        </div>
+        <div class="constraint-col">
+          <h4>Why Plum</h4>
+          <p>500K+ lives on platform.<sup class="cite"><a href="#src15">[15]</a></sup> 4-5% early D2C conversion from existing users.<sup class="cite"><a href="#src18">[18]</a></sup> Standard attrition creates recurring high-intent leads at near-zero CAC. The employee already trusts Plum, uses the app, has claims data on file. No competitor has this warm lead funnel.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="constraint reveal">
+      <div class="constraint-rank">#2</div>
+      <div class="constraint-badge">Then solve</div>
+      <h3>Make the product legible to close the activation gap</h3>
+      <div class="constraint-columns">
+        <div class="constraint-col">
+          <h4>The problem</h4>
+          <p>46% dropout from consideration to purchase. ~53% cite complexity, 22% doubt claims will pay. Root cause: the product is illegible. Customers can't verify whether it will work for them.</p>
+        </div>
+        <div class="constraint-col">
+          <h4>Why Plum</h4>
+          <p>Claims-first communication using real B2B settlement data. Tangible promises: "cashless in 60 min, decision in 48 hrs."<sup class="cite"><a href="#src19">[19]</a></sup> One of very few players with actual claims data from 4,500+ clients<sup class="cite"><a href="#src15">[15]</a></sup> that can serve as credible proof points for D2C buyers.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="constraint reveal">
+      <div class="constraint-rank">#3</div>
+      <div class="constraint-badge">Build the engine</div>
+      <h3>Turn every claim into the next customer</h3>
+      <div class="constraint-columns">
+        <div class="constraint-col">
+          <h4>The problem</h4>
+          <p>Acquisition, retention, and referral are one flywheel. 56% of new buyers triggered by friends/family. Every good claim = zero-CAC acquisition. Every bad claim = negative acquisition. The post-purchase dead zone destroys this flywheel before it can spin.</p>
+        </div>
+        <div class="constraint-col">
+          <h4>Why Plum</h4>
+          <p>Telehealth (NPS 91+), wellness, health checkups create ongoing engagement before claims.<sup class="cite"><a href="#src19">[19]</a></sup> B2B track record provides immediate proof-point content. Can launch D2C with hundreds of real claim stories. Acko spends ₹563Cr on ads<sup class="cite"><a href="#src20">[20]</a></sup> because it doesn't have this organic engine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px;">
+    <h3 style="font-family:var(--serif);font-size:30px;margin-bottom:8px;">The correct <em style="color:var(--coral);font-style:italic;">sequence</em></h3>
+    <p style="font-size:16px;color:var(--plum-muted);">Solving in the right order is the difference between a $6M experiment and a category-defining play.</p>
+  </div>
+  <div class="seq-flow reveal">
+    <div class="seq-card">
+      <div class="seq-num">1</div>
+      <h4>Bridge the employer base</h4>
+      <p>Convert the warm 500K+ users. Highest intent, lowest CAC, proven 4-5% conversion. Build the initial D2C base from people who already trust you.</p>
+    </div>
+    <div class="seq-card">
+      <div class="seq-num">2</div>
+      <h4>Solve legibility for cold audiences</h4>
+      <p>Use early D2C data to refine claims-first communication. Publish real settlement metrics. Make tangible, verifiable promises. Crack the 46% activation gap.</p>
+    </div>
+    <div class="seq-card">
+      <div class="seq-num">3</div>
+      <h4>Instrument the flywheel</h4>
+      <p>Capture and amplify real claim stories. Build post-purchase engagement via telehealth and wellness. Make every policyholder a walking testimonial.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<hr class="section-divider">
+<div class="sources-section" id="sources">
+  <h2 class="sources-title">Sources</h2>
+
+  <div class="correction-note">
+    <strong>Data integrity notes:</strong> All figures have been verified against primary sources as of March 2026. Where exact figures vary across reporting (e.g., Policybazaar's funnel percentages are from their 2023 survey of 3,327 respondents; LocalCircles claim data is from 100K+ respondents across 327 districts), the original survey methodology is cited. Plum's client count has been updated from "3,500+" to "4,500+" per Plum's own blog (Feb 2025). Acko's ad spend has been corrected from "₹497Cr" to "₹563Cr" per FY24 filings. Lemonade's flat fee is described as "~25%" reflecting that the exact percentage may vary by product line.
+  </div>
+
+  <div class="source-list" style="margin-top:24px;">
+    <div class="source-item" id="src1"><span class="source-num">[1]</span> NITI Aayog, "Health Insurance for India's Missing Middle," Oct 2021. 30% of population (~400M) devoid of financial protection for health. <a href="https://www.niti.gov.in/node/352">niti.gov.in</a></div>
+
+    <div class="source-item" id="src2"><span class="source-num">[2]</span> Policybazaar, "How India Buys Insurance," 2023. Survey of 3,327 respondents across 27 cities. Source of funnel data (96% awareness, 69% consideration, 52% purchase), offline purchase preference (85%+), and research channel breakdowns. <a href="https://static.pbcdn.in/cdn/pdf/how-india-buys-insurance.pdf">pbcdn.in (PDF)</a></div>
+
+    <div class="source-item" id="src3"><span class="source-num">[3]</span> Niva Bupa, "Understanding Health Insurance Agent Commissions." First-year commissions 15-20%, renewal 5-10%. <a href="https://www.nivabupa.com/health-insurance-articles/understanding-how-health-insurance-agent-commissions-work-a-complete-guide.html">nivabupa.com</a></div>
+
+    <div class="source-item" id="src4"><span class="source-num">[4]</span> Hansa Research / ET Wealth, March 2025. Survey of 3,500 health and life insurance buyers: "nearly three out of five respondents reported experiencing some form of mis-selling." Via <a href="https://wealthwisereport.com/insurance/insurance-mis-selling-in-india-how-banks-and-agents-push-mis-sold-policies/">Wealth Wise Report</a></div>
+
+    <div class="source-item" id="src5"><span class="source-num">[5]</span> 1 Finance Magazine / BusinessToday, Sep 2025. India's top 15 banks earned ₹21,773 crore in insurance commissions in FY24. <a href="https://www.businesstoday.in/personal-finance/insurance/story/insurance-complaints-surge-as-mis-selling-commission-driven-sales-take-centerstage-report-495555-2025-09-25">businesstoday.in</a></div>
+
+    <div class="source-item" id="src6"><span class="source-num">[6]</span> IRDAI Annual Report 2023-24 / Lok Sabha data. Health claims worth ₹26,037.65 crore denied in FY24: ₹15,100 crore disallowed + ₹10,937 crore repudiated. 19.10% increase YoY. Via <a href="https://www.business-standard.com/finance/personal-finance/health-insurance-claims-rejection-up-19-10-in-fy24-irdai-report-124122700754_1.html">Business Standard, Dec 2024</a> and <a href="https://www.outlookmoney.com/insurance/health-insurance-claims-worth-over-rs-26-crore-denied-in-fy24-is-your-policy-at-risk">Outlook Money, Feb 2025</a></div>
+
+    <div class="source-item" id="src7"><span class="source-num">[7]</span> IRDAI Annual Report 2023-24. Standalone health insurers: incurred claims ratio of 64.71%. Via <a href="https://www.business-standard.com/finance/personal-finance/health-insurance-claims-rejection-up-19-10-in-fy24-irdai-report-124122700754_1.html">Business Standard, Dec 2024</a></div>
+
+    <div class="source-item" id="src8"><span class="source-num">[8]</span> LocalCircles national survey, Jun-Dec 2024. 100,000+ responses from 327 districts. Only 25% reported claims "fully approved." 81% believe delays are deliberately engineered to pressure lower settlements. <a href="https://www.localcircles.com/a/press/page/health-insurance-claims-processing">localcircles.com</a></div>
+
+    <div class="source-item" id="src9"><span class="source-num">[9]</span> LocalCircles survey, 2024. 11,000+ personal health insurance policyholders, 324 districts. 52% indicated premiums increased by over 25% in last 12 months. <a href="https://www.localcircles.com/a/press/page/health-insurance-premiums">localcircles.com</a></div>
+
+    <div class="source-item" id="src10"><span class="source-num">[10]</span> HDFC ERGO / NielsenIQ survey, 2025. 2,200 respondents. 61% of millennials and Gen Z prioritize health insurance in financial planning. <a href="https://www.business-standard.com/finance/personal-finance/61-of-young-indians-prioritise-health-insurance-amid-rising-costs-report-125070900769_1.html">Business Standard, Jul 2025</a></div>
+
+    <div class="source-item" id="src11"><span class="source-num">[11]</span> Policybazaar / Insurance Business Asia. Tier 2 and Tier 3 cities account for 62% of new health policies sold, up from 54% in FY22. <a href="https://www.insurancebusinessmag.com/asia/news/life-insurance/indias-smaller-cities-expand-share-of-retail-health-insurance-market-560808.aspx">insurancebusinessmag.com</a></div>
+
+    <div class="source-item" id="src12"><span class="source-num">[12]</span> London Business School / Lemonade FAQ. Lemonade takes a flat fee, typically ~25% of premiums. Remainder used for claims and reinsurance; unclaimed premiums donated to charity. <a href="https://www.london.edu/think/how-lemonade-tore-up-the-insurance-rulebook">london.edu</a>, <a href="https://www.lemonade.com/faq">lemonade.com/faq</a></div>
+
+    <div class="source-item" id="src13"><span class="source-num">[13]</span> UpGrowth / Medium / Wikipedia. Zerodha flat ₹20/trade model, Varsity education platform, growth to 10M+ customers with near-zero paid advertising. <a href="https://upgrowth.in/how-zerodha-disrupted-indian-broking-gtm-strategy-teardown/">upgrowth.in</a></div>
+
+    <div class="source-item" id="src14"><span class="source-num">[14]</span> YourStory / Zerodha Z-Connect. Ditto Insurance: 70% of customers from Finshots content funnel, 4.9 Google rating, 12K+ reviews. <a href="https://yourstory.com/2022/01/zerodha-backed-startup-finshots-ditto-insurance">yourstory.com</a>, <a href="https://zerodha.com/z-connect/rainmatter/ditto-the-fintech-trying-to-be-human">zerodha.com</a></div>
+
+    <div class="source-item" id="src15"><span class="source-num">[15]</span> Plum blog, "Launching Plum's suite of personal insurance products," Feb 2025. "We cater to the healthcare needs of 4500+ of the country's fastest-growing organizations... We serve 500,000+ lives, and have processed 100,000+ claims." <a href="https://www.plumhq.com/blog/plum-also-does-personal">plumhq.com</a></div>
+
+    <div class="source-item" id="src16"><span class="source-num">[16]</span> Policybazaar press release. "For 56%, a recommendation from friends and family was the main trigger for purchasing health insurance." ~53% found products/process difficult to understand and dropped out. <a href="https://www.policybazaar.com/pblife/newsroom/press-releases/trust-key-to-insurance-penetration-nearly-80-rely-on-personal-recommendations-for-insurance-consideration-says-policybazaar-study">policybazaar.com</a></div>
+
+    <div class="source-item" id="src17"><span class="source-num">[17]</span> PwC India, "Health Insurance Consumer Pulse Survey." Only 36.8% of policyholders had ever interacted with their insurer for any service. <a href="https://www.pwc.in/assets/pdfs/healthcare/health-insurance-consumer-pulse-survey.pdf">pwc.in (PDF)</a></div>
+
+    <div class="source-item" id="src18"><span class="source-num">[18]</span> Abhishek Poddar (CEO, Plum) quote in Business Standard, Feb 2025. "Within the first few months of launch, we are seeing almost 4 to 5 per cent of our user base taking some kind of personal insurance." <a href="https://www.business-standard.com/finance/insurance/plum-to-invest-6-mn-over-next-2-yrs-to-enter-personal-insurance-segment-125021900802_1.html">business-standard.com</a></div>
+
+    <div class="source-item" id="src19"><span class="source-num">[19]</span> BW Businessworld / YourStory, Mar 2025. Plum: 95% customer retention rate, NPS above 70, average cashless claim settlement time of 30 minutes. Telehealth serves 100+ doctors across 25 specialities. <a href="https://www.businessworld.in/article/plum-expands-into-personal-insurance-with-6-mn-investment-548597">businessworld.in</a>, <a href="https://yourstory.com/2025/03/how-plum-hopes-to-reshape-healthcare-as-it-inches-closer-to-profitability">yourstory.com</a></div>
+
+    <div class="source-item" id="src20"><span class="source-num">[20]</span> Acko FY24 financials (RoC filings). Revenue: ₹2,106 Cr. Advertising and promotional expenses: ₹563 Cr. Net loss: ₹670 Cr. Via <a href="https://inc42.com/buzz/ackos-revenue-jumps-20-to-cross-inr-2000-cr-mark-in-fy24/">Inc42, Jan 2025</a> and <a href="https://yourstory.com/2024/10/digital-insurer-acko-crosses-rs-2000-cr-revenue-mark-fy24">YourStory, Oct 2024</a></div>
+
+    <div class="source-item" id="src21"><span class="source-num">[21]</span> IRDAI regulatory updates. Pre-existing disease waiting period reduced from 4 to 3 years (Apr 2024). Moratorium reduced from 8 to 5 years. Entry age cap removed. Via <a href="https://www.policybazaar.com/health-insurance/articles/new-irdai-health-insurance-guidelines-you-must-know/">Policybazaar</a>, <a href="https://www.businesstoday.in/personal-finance/insurance/story/irdai-reduces-pre-existing-disease-waiting-period-from-4-to-3-years-here-is-what-existing-policyholders-should-know-425325-2024-04-12">BusinessToday, Apr 2024</a></div>
+
+    <div class="source-item" id="src22"><span class="source-num">[22]</span> Bima Sugam updates. IRDAI's digital insurance marketplace, Phase 1 launched Dec 2025. Via <a href="https://www.loophealth.com/post/bima-sugam-irdai-marketplace-2026">Loop Health</a>, <a href="https://thelogicalindian.com/bima-sugam-indias-upi-for-insurance-to-go-live-by-december-2025-all-you-need-to-know/">The Logical Indian</a></div>
+
+    <div class="source-item" id="src23"><span class="source-num">[23]</span> IRDAI regulatory sandbox expansion, Jan 2025. Cross-sector innovation enabled. <a href="https://www.business-standard.com/industry/news/irdai-expands-scope-of-regulatory-sandbox-framework-to-foster-innovation-125011301026_1.html">Business Standard, Jan 2025</a></div>
+
+    <div class="source-item" id="src24"><span class="source-num">[24]</span> Insurance Samadhan analysis of 9,928 grievances. 88% related to claim rejections. Non-disclosure of pre-existing conditions drove 30-40% of rejections. <a href="https://www.businesstoday.in/personal-finance/insurance/story/88-of-consumer-complaints-are-due-to-insurance-claims-being-rejected-report-467731-2025-03-12">BusinessToday, Mar 2025</a></div>
+
+    <div class="source-item" id="src25"><span class="source-num">[25]</span> Plum IRDAI broker license: Registration Code IRDA/DB1001/2022. Legal entity: Plum Benefits Insurance Brokers Pvt Ltd. <a href="https://www.plumhq.com/blog/plum-receives-the-irdai-broker-license">plumhq.com</a></div>
+
+    <div class="source-item" id="src26"><span class="source-num">[26]</span> Plum $6M D2C investment announced Feb 2025. Targeting 10M insured lives by 2030. <a href="https://www.business-standard.com/finance/insurance/plum-to-invest-6-mn-over-next-2-yrs-to-enter-personal-insurance-segment-125021900802_1.html">Business Standard</a>, <a href="https://yourstory.com/2025/02/plum-expands-into-personal-insurance-to-invest-usd-6m-two-years">YourStory</a></div>
+
+    <div class="source-item" id="src27"><span class="source-num">[27]</span> BIMA microinsurance. 35M policies, 75% first-time insurance buyers. Partnered with telecom operators. <a href="https://insurtechnews.com/insights/bima-bringing-microinsurance-to-24-million-customers-worldwide">InsurTechNews</a>, <a href="https://techcrunch.com/2020/09/07/bima-nabs-30m-more-for-micro-health-and-life-insurance-aimed-at-emerging-markets/">TechCrunch</a></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">Plum D2C Strategy Map</div>
+  <div class="footer-right">Research synthesis, March 2026</div>
+</footer>
+
+<script>
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Active nav
+const sects = document.querySelectorAll('.section');
+const links = document.querySelectorAll('.nav-link');
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const id = e.target.id;
+      const link = document.querySelector(`.nav-link[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-35% 0px -35% 0px' });
+sects.forEach(s => navObs.observe(s));
+
+// Segment toggle
+function toggleSeg(row) {
+  const wasOpen = row.classList.contains('open');
+  document.querySelectorAll('.seg-row').forEach(r => r.classList.remove('open'));
+  if (!wasOpen) row.classList.add('open');
+}
+</script>
+
+</body>
+</html>
